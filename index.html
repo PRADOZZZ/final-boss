@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vozes Silenciadas — Interativo</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- TOPO -->
+    <header class="topo">
+        <nav class="navbar">
+            <h1 class="logo">Vozes Silenciadas</h1>
+
+            <ul id="menu" class="menu menu-direita">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#dados">Dados</a></li>
+                <li><a href="#graficos">Gráficos</a></li>
+                <li><a href="#mapa">Mapa</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="relatos.html">Relatos</a></li>
+            </ul>
+        </nav>
+
+       
+    </header>
+
+    <section class="hero fade">
+        <div class="hero-content">
+            <h2>Por todas as vozes que foram caladas</h2>
+
+
+            <a href="#sobre" class="btn">Saiba mais</a>
+            <a href="#" id="sos-btn" class="btn-sos">
+                <i class="fa-solid fa-phone"></i> Precisa de ajuda?
+            </a>
+        </div>
+    </section>
+
+    <div id="sos-panel" class="sos-panel">
+        <div class="sos-content">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Está em perigo?</h2>
+            <p>Use uma das opções abaixo imediatamente:</p>
+
+            <a href="tel:180" class="sos-option"><i class="fa-solid fa-phone"></i> Ligue 180</a>
+            <a href="#" class="sos-option">Guia rápido de proteção</a>
+
+            <button id="close-sos" class="close-sos">Fechar</button>
+        </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre fade">
+        <h2 class="titulo-central">Sobre o Projeto</h2>
+        <p>
+            “Vozes Silenciadas” é uma plataforma interativa com dados,
+            ferramentas, mapas, relatos e informações para conscientizar e
+            combater o feminicídio no Brasil.
+        </p>
+    </section>
+
+    <!-- DADOS ANIMADOS -->
+    <section id="dados" class="dados fade">
+        <h2 class="titulo-central">Dados Impactantes</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3 id="num1">0</h3>
+                <p>mulheres assassinadas por feminicídio por dia.</p>
+            </div>
+
+            <div class="card">
+                <h3 id="num2">0%</h3>
+                <p>dos casos ocorrem dentro da própria casa.</p>
+            </div>
+
+            <div class="card">
+                <h3 id="num3">0%</h3>
+                <p>já sofreram violência antes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEXTO EXPLICATIVO ANTES DOS GRÁFICOS -->
+    <section id="explicacao" class="fade explicacao">
+        <h2 class="titulo-central">O que é o Feminicídio?</h2>
+
+        <p>
+            O feminicídio é o assassinato de uma mulher motivado por sua condição de gênero.
+            É a forma mais extrema de violência contra a mulher e, geralmente, ocorre após
+            longos ciclos de agressões físicas, psicológicas e emocionais. No Brasil, a cada
+            duas horas uma mulher perde a vida pelo simples fato de ser mulher.
+            <br><br>
+            Os gráficos abaixo ilustram a evolução do feminicídio ao longo dos anos e como
+            as vítimas se distribuem por idade, mostrando que nenhuma faixa etária está
+            completamente protegida. Visualizar esses dados é essencial para compreender
+            a gravidade da situação.
+        </p>
+    </section>
+
+    <!-- GRÁFICOS -->
+    <section id="graficos" class="graficos fade">
+        <h2 class="titulo-central">Gráficos Interativos</h2>
+
+        <div class="grafico-container">
+            <h3>Evolução anual do feminicídio</h3>
+            <canvas id="grafico1"></canvas>
+        </div>
+
+        <div class="grafico-container">
+            <h3>Faixa etária das vítimas</h3>
+            <canvas id="grafico2"></canvas>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa" class="mapa fade">
+        <h2 class="titulo-central">Mapa Interativo — Casos por região</h2>
+        <img src="mapa-brasil.png" id="mapaBrasil" class="mapa-img" alt="Mapa do Brasil">
+        <p id="mapInfo">Passe o mouse sobre uma região para ver os dados.</p>
+    </section>
+
+    <!-- RELATOS -->
+    <section class="relatos-section fade">
+        <h2 class="titulo-central">Histórias que precisam ser ouvidas</h2>
+        <p class="relatos-text">
+            Conheça relatos reais e anônimos de mulheres que viveram situações de violência.
+            Suas vozes não podem ser silenciadas.
+        </p>
+
+        <a href="relatos.html" class="relatos-btn">
+            <i class="fa-solid fa-book-open"></i> Ver Relatos
+        </a>
+    </section>
+
+    <!-- QUIZ INTERATIVO -->
+    <section id="quiz" class="quiz-section fade">
+        <h2 class="titulo-central">Quiz Interativo</h2>
+
+        <p>Teste seus conhecimentos sobre violência contra a mulher e feminicídio.</p>
+
+        <button id="startQuiz" class="quiz-btn">Iniciar Quiz</button>
+
+        <div id="quizBox" class="quiz-box hidden">
+            <p id="quizQuestion"></p>
+            <div id="quizAnswers"></div>
+        </div>
+    </section>
+
+    <!-- MENSAGEM MOTIVACIONAL -->
+    <section class="apoio fade">
+        <h2 class="titulo-central">Você Não Está Sozinha</h2>
+        <p id="fraseApoio">Clique no botão para receber uma mensagem de força.</p>
+
+        <button id="motivarBtn" class="apoio-btn">
+             Receber mensagem
+        </button>
+    </section>
+
+    <!-- VOLTAR AO TOPO -->
+    <button id="topBtn" class="top-btn">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- RODAPÉ -->
+    <footer class="fade">
+        <p>© 2025 Vozes Silenciadas — Por Prado e Cassio</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
